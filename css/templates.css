@@ -40,6 +40,21 @@
   --accent:#b3837f;--accent-soft:#fbf2ee;--band:linear-gradient(135deg,#fdf5f0,#f9eae4 60%,#fdfaf6);
   --cv-font:var(--font-serif);--line:#eee2d9;--ink:#3b3630;--muted:#7d736a;
 }
+/* 莫兰迪：低饱和的灰粉 × 灰绿 */
+.pd-morandi{
+  --accent:#8f7f88;--accent-soft:#f2eded;--band:linear-gradient(135deg,#f6f1f1,#ece6e6 60%,#f4f2ee);
+  --cv-font:var(--font-serif);--line:#e9e1e2;--ink:#3a3338;--muted:#7a7076;
+}
+/* 水墨：墨色 + 一点灰绿，宋体 */
+.pd-inkwash{
+  --accent:#3d4441;--accent-soft:#f1f2ee;--band:linear-gradient(135deg,#f5f5f1,#e8e9e3 62%,#f8f8f5);
+  --cv-font:var(--font-serif);--line:#e2e3dc;--ink:#2b2d2a;--muted:#6e716b;
+}
+/* 跃动：暖橘 × 浅粉，偏活泼 */
+.pd-lively{
+  --accent:#d9773f;--accent-soft:#fdf0e7;--band:linear-gradient(135deg,#fff4ea,#ffe9dd 55%,#fff0f4);
+  --line:#f2e3d9;--ink:#332e29;--muted:#7d6f64;
+}
 
 /* ---------- 通用零件 ---------- */
 .cv-name{font-size:29px;font-weight:600;letter-spacing:.08em;line-height:1.25}

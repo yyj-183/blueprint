@@ -5,7 +5,8 @@
 const $ = s => document.querySelector(s);
 const PALETTE_COLOR = {
   'pd-blue': '#2f6fb2', 'pd-navy': '#1e3350', 'pd-ink': '#24282d',
-  'pd-sage': '#6f8464', 'pd-sky': '#2f6fb2', 'pd-cream': '#b3837f'
+  'pd-sage': '#6f8464', 'pd-sky': '#2f6fb2', 'pd-cream': '#b3837f',
+  'pd-morandi': '#8f7f88', 'pd-inkwash': '#3d4441', 'pd-lively': '#d9773f'
 };
 
 let state = store.load();

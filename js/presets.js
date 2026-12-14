@@ -54,10 +54,34 @@ const PRESETS = [
     tags: ['创意', '通用'],
     note: '设计、新媒体、广告、教育。暖色 + 衬线，像一本小册子。',
     order: ['summary', 'projects', 'campus', 'experience', 'education', 'skills', 'honors']
+  },
+  {
+    id: 'morandi',
+    name: '静谧', en: 'MORANDI',
+    layout: 'timeline', palette: 'pd-morandi', font: 'serif',
+    tags: ['文艺', '创意'],
+    note: '莫兰迪灰粉 + 灰绿，低调有质感。适合文艺、教育、文化类岗位。',
+    order: ['summary', 'projects', 'campus', 'experience', 'education', 'skills', 'honors']
+  },
+  {
+    id: 'inkwash',
+    name: '水墨', en: 'INKWASH',
+    layout: 'classic', palette: 'pd-inkwash', font: 'serif',
+    tags: ['古风', '学术'],
+    note: '墨色 + 宋体，像一张宣纸。中文、历史、教育、文化机构。',
+    order: ['summary', 'education', 'honors', 'projects', 'experience', 'skills']
+  },
+  {
+    id: 'lively',
+    name: '跃动', en: 'LIVELY',
+    layout: 'timeline', palette: 'pd-lively', font: 'sans',
+    tags: ['创意', '活泼'],
+    note: '暖橘 + 浅粉，偏活泼。社团、新媒体、活动策划、教育。',
+    order: ['summary', 'projects', 'campus', 'experience', 'education', 'skills', 'honors']
   }
 ];
 
-const PRESET_TAGS = ['全部', '清新', '正式', '学术', '无实习', '创意', '通用'];
+const PRESET_TAGS = ['全部', '清新', '正式', '学术', '无实习', '创意', '通用', '文艺', '古风', '活泼'];
 
 function getPreset(id) {
   return PRESETS.find(p => p.id === id) || PRESETS[0];

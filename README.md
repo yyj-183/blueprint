@@ -1,6 +1,8 @@
 # 蓝图 Blueprint · 简历生成器
 
-填一次信息，得到一份 A4 简历。六个版式、六种气质，数据只存在浏览器里。
+**线上地址：https://yyj-183.github.io/blueprint/** · 仓库：https://github.com/yyj-183/blueprint
+
+填一次信息，得到一份 A4 简历。九套版式、九种气质，数据只存在浏览器里。
 
 **当前状态：v0.1，可运行的完整原型。**（还没有个人主页生成器，见文末计划）
 
@@ -33,11 +35,11 @@ resume-studio/
 ├── app.html              生成器（左表单 / 右预览）
 ├── css/
 │   ├── base.css          ← 所有颜色、字体、按钮、落地页样式（改这里 = 换整套配色）
-│   ├── templates.css     ← 六套简历模板的排版（A4 真实尺寸）
+│   ├── templates.css     ← 九套简历模板的排版（A4 真实尺寸）
 │   └── app.css           ← 生成器界面 + 打印样式
 ├── js/
 │   ├── data.js           ← 数据结构、示例数据、localStorage、导入导出
-│   ├── presets.js        ← 六个预设（布局 × 配色 × 章节顺序）
+│   ├── presets.js        ← 九个预设（布局 × 配色 × 章节顺序）
 │   ├── render.js         ← 数据 → HTML，三个布局函数
 │   └── app.js            ← 界面逻辑（事件、模板库、打印）
 ├── test/render.test.js   不依赖浏览器的自检
@@ -75,7 +77,7 @@ resume-studio/
 node test/render.test.js .
 ```
 
-会检查：六个预设都能渲染、章节顺序真的生效、空数据不崩、用户输入被转义（防 XSS）。
+会检查：九个预设都能渲染、章节顺序真的生效、空数据不崩、用户输入被转义（防 XSS）。
 
 ---
 
