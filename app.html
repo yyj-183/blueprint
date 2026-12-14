@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>制作简历 · 蓝图 Blueprint</title>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/templates.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body class="app">
+
+<!-- ================= 顶栏 ================= -->
+<header class="app-bar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">✿</span> 蓝图 <span style="font-weight:400;color:var(--faint);font-size:12px">Blueprint</span>
+  </a>
+  <span class="save-state" id="saveState">已保存</span>
+  <div class="spacer"></div>
+  <button class="btn ghost sm" id="btnGallery">模板库</button>
+  <button class="btn ghost sm" id="btnExport">导出数据</button>
+  <label class="btn ghost sm" style="margin:0">导入<input type="file" id="fileImport" accept=".json,application/json" hidden></label>
+  <button class="btn ghost sm" id="btnReset">清空重来</button>
+  <button class="btn sm" id="btnPrint">打印 / 存为 PDF</button>
+</header>
+
+<div class="app-body">
+
+  <!-- ================= 左：编辑区 ================= -->
+  <aside class="editor" id="editor">
+    <div class="ed-intro">
+      <b>左边填，右边看</b>
+      <p>数据只存在这台电脑的浏览器里，不会上传服务器。填完点右上角打印，就能得到 A4 简历。</p>
+    </div>
+
+    <details class="ed-sec" open>
+      <summary>基本信息</summary>
+      <div class="ed-body">
+        <label class="f">姓名<input data-path="name" placeholder="林知夏"></label>
+        <label class="f">求职意向<input data-path="title" placeholder="产品运营 / 用户研究"></label>
+        <div class="grid2">
+          <label class="f">手机<input data-path="phone" placeholder="138-0000-0000"></label>
+          <label class="f">邮箱<input data-path="email" placeholder="you@example.com"></label>
+        </div>
+        <div class="grid2">
+          <label class="f">城市<input data-path="city" placeholder="湖南 · 长沙"></label>
+          <label class="f">链接<input data-path="link" placeholder="主页 / GitHub"></label>
+        </div>
+      </div>
+    </details>
+
+    <details class="ed-sec">
+      <summary>个人简介</summary>
+      <div class="ed-body">
+        <p class="ed-hint">2–3 句话说清：我是谁 · 我能做什么 · 我想找什么。</p>
+        <label class="f">简介
+          <textarea data-path="summary" rows="4" placeholder="信息管理与信息系统专业大三学生，做过 3 个数据类课程项目……"></textarea>
+        </label>
+      </div>
+    </details>
+
+    <details class="ed-sec" open>
+      <summary>教育经历</summary>
+      <div class="ed-body">
+        <div id="list-education"></div>
+        <button class="ed-add" data-add="education">+ 添加教育经历</button>
+      </div>
+    </details>
+
+    <details class="ed-sec" open>
+      <summary>实习 / 工作</summary>
+      <div class="ed-body">
+        <p class="ed-hint">没有实习就跳过这一栏，去填「项目」和「校园经历」——没有实习不是空白。</p>
+        <div id="list-experience"></div>
+        <button class="ed-add" data-add="experience">+ 添加一段经历</button>
+      </div>
+    </details>
+
+    <details class="ed-sec">
+      <summary>项目经历</summary>
+      <div class="ed-body">
+        <div id="list-projects"></div>
+        <button class="ed-add" data-add="projects">+ 添加一个项目</button>
+      </div>
+    </details>
+
+    <details class="ed-sec">
+      <summary>校园经历</summary>
+      <div class="ed-body">
+        <div id="list-campus"></div>
+        <button class="ed-add" data-add="campus">+ 添加一段校园经历</button>
+      </div>
+    </details>
+
+    <details class="ed-sec">
+      <summary>技能与荣誉</summary>
+      <div class="ed-body">
+        <label class="f">技能（每行一项）
+          <textarea data-path="skills" rows="4" placeholder="Excel 数据透视表&#10;SQL 基础查询"></textarea>
+        </label>
+        <label class="f">荣誉 / 证书（每行一项）
+          <textarea data-path="honors" rows="3" placeholder="校级一等奖学金（2024）"></textarea>
+        </label>
+      </div>
+    </details>
+  </aside>
+
+  <!-- ================= 右：预览区 ================= -->
+  <section class="stage">
+    <div class="stage-bar">
+      <span class="lbl">模板</span>
+      <div id="presetChips" style="display:flex;gap:7px"></div>
+      <div class="spacer"></div>
+      <button class="btn ghost sm" id="btnGallery2" style="margin-left:8px">全部 6 套 →</button>
+    </div>
+    <div class="paper-wrap"><div id="paper"></div></div>
+  </section>
+</div>
+
+<!-- ================= 模板库弹层 ================= -->
+<div class="modal" id="gallery" hidden>
+  <div class="modal-box">
+    <button class="g-close" id="btnCloseGallery">✕</button>
+    <div class="g-head">
+      <h2>选一套适合你的</h2>
+      <p>不用纠结——所有模板用的是同一份数据，随时可以换。差别只在「先说什么」。</p>
+      <div class="g-filters" id="galleryFilters"></div>
+    </div>
+    <div class="g-grid" id="galleryGrid"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="js/data.js"></script>
+<script src="js/presets.js"></script>
+<script src="js/render.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

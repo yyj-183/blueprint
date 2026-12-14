@@ -1,0 +1,127 @@
+/* ============================================================
+   简历模板样式（A4 真实尺寸）
+   一套 HTML 结构 + 3 种布局 + 6 套配色 = 6 个预设
+   布局：.t-classic（单栏） .t-timeline（时间轴） .t-sidebar（双栏）
+   配色：.pd-blue .pd-navy .pd-ink .pd-sage .pd-sky .pd-cream
+   ============================================================ */
+
+.paper{
+  --cv-font:var(--font-sans);
+  width:210mm;min-height:297mm;background:#fff;color:var(--ink);
+  font-family:var(--cv-font);font-size:13.4px;line-height:1.7;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact;
+  position:relative;overflow:hidden;
+}
+
+/* ---------- 六套配色 ---------- */
+.pd-blue{
+  --accent:#2f6fb2;--accent-soft:#e9f2fb;--band:linear-gradient(135deg,#eff7ff 0%,#e3f0fd 55%,#f4fbff 100%);
+  --line:#e3ecf7;--ink:#1f2a37;--muted:#66788a;--band-ink:#1e3a5c;
+}
+.pd-navy{
+  --accent:#274b73;--accent-soft:#eef2f7;--band:#eef2f7;
+  --line:#e2e8ef;--ink:#1c2733;--muted:#64707d;
+  --side-bg:#1e3350;--side-ink:#dbe6f2;--side-muted:#9db2c8;--side-line:rgba(255,255,255,.14);--side-strong:#ffffff;
+}
+.pd-ink{
+  --accent:#24282d;--accent-soft:#f3f2ef;--band:#f5f4f1;--cv-font:var(--font-serif);
+  --line:#e7e4de;--ink:#23262a;--muted:#6d6a64;
+}
+.pd-sage{
+  --accent:#6f8464;--accent-soft:#eff4ea;--band:linear-gradient(135deg,#f3f7ee,#e9f0e2 60%,#fbfdf8);
+  --line:#e6ecdf;--ink:#2a3126;--muted:#6f7a68;
+}
+.pd-sky{
+  --accent:#2f6fb2;--accent-soft:#eaf3fc;--band:#eaf3fc;
+  --line:#dfeaf6;--ink:#1f2a37;--muted:#66788a;
+  --side-bg:#e9f2fb;--side-ink:#274b73;--side-muted:#5f7c99;--side-line:#d3e4f6;--side-strong:#1c3350;
+}
+.pd-cream{
+  --accent:#b3837f;--accent-soft:#fbf2ee;--band:linear-gradient(135deg,#fdf5f0,#f9eae4 60%,#fdfaf6);
+  --cv-font:var(--font-serif);--line:#eee2d9;--ink:#3b3630;--muted:#7d736a;
+}
+
+/* ---------- 通用零件 ---------- */
+.cv-name{font-size:29px;font-weight:600;letter-spacing:.08em;line-height:1.25}
+.cv-title{font-size:12.8px;color:var(--muted);margin-top:6px}
+.cv-contact{font-size:11.4px;color:var(--muted);margin-top:8px}
+.cv-contact i{font-style:normal;margin:0 7px;color:var(--line)}
+.sec{margin-bottom:15px}
+.sec:last-child{margin-bottom:0}
+.sec-title{
+  font-size:11.2px;font-weight:600;letter-spacing:.2em;color:var(--accent);
+  margin-bottom:8px;padding-bottom:4px;border-bottom:1px solid var(--line);
+}
+.item{margin-bottom:10px}
+.item:last-child{margin-bottom:0}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.row b{font-size:13.4px;font-weight:600}
+.time{font-size:10.8px;color:var(--faint);white-space:nowrap;letter-spacing:.02em}
+.role{font-size:12.2px;color:var(--muted);margin-top:1px}
+.bullets{margin:4px 0 0;padding-left:14px}
+.bullets li{font-size:12.4px;margin:2px 0;color:var(--ink)}
+.chips{margin:0;display:flex;flex-wrap:wrap;gap:5px}
+.chips span{
+  font-size:11px;padding:2px 8px;border-radius:20px;
+  background:var(--accent-soft);color:var(--accent);
+}
+.p-summary{font-size:12.6px;line-height:1.85;color:var(--ink-soft);margin:0}
+
+/* ============================================================
+   布局 1：单栏（最适合网申 / ATS 解析）
+   ============================================================ */
+.t-classic{padding:15mm 15mm}
+.t-classic .cv-head{padding-bottom:12px;border-bottom:2px solid var(--accent);margin-bottom:15px}
+.t-classic .sec-title{border-bottom:1px solid var(--line)}
+
+/* ============================================================
+   布局 2：时间轴（项目 / 校园经历多的人，视觉更有节奏）
+   ============================================================ */
+.t-timeline .cv-head{
+  padding:14mm 15mm 10mm;background:var(--band);position:relative;overflow:hidden;
+}
+.t-timeline .cv-head:after{
+  content:"";position:absolute;right:-60px;top:-70px;width:190px;height:190px;border-radius:50%;
+  background:rgba(255,255,255,.55);
+}
+.t-timeline .cv-head>*{position:relative}
+.t-timeline .cv-name{color:var(--band-ink,var(--ink))}
+.t-timeline .cv-flow{padding:10mm 15mm 13mm}
+.t-timeline .sec-title{border-bottom:0;padding-bottom:0;margin-bottom:10px}
+.t-timeline .sec-title:after{content:"";display:block;height:1px;background:var(--line);margin-top:6px}
+.t-timeline .item{
+  position:relative;padding-left:13px;padding-bottom:9px;
+  border-left:1px solid var(--line);
+}
+.t-timeline .item:last-child{border-left-color:transparent}
+.t-timeline .item:before{
+  content:"";position:absolute;left:-3.5px;top:5px;width:6px;height:6px;border-radius:50%;
+  background:var(--accent);box-shadow:0 0 0 3px #fff;
+}
+
+/* ============================================================
+   布局 3：双栏（侧栏放联系方式 / 技能 / 教育）
+   ============================================================ */
+.t-sidebar{display:grid;grid-template-columns:62mm 1fr;padding:0;align-items:stretch}
+.t-sidebar .cv-side{
+  background:var(--side-bg);color:var(--side-ink);
+  padding:14mm 8mm 14mm;
+}
+.t-sidebar .cv-main{padding:14mm 12mm 14mm 10mm;min-width:0}
+.t-sidebar .cv-name{font-size:21px;color:var(--side-strong,var(--side-ink))}
+.t-sidebar .cv-title{font-size:11px;color:var(--side-muted);margin-top:5px;line-height:1.6}
+.t-sidebar .cv-contact{font-size:10.8px;color:var(--side-muted);margin-top:14px;line-height:1.9}
+.t-sidebar .cv-contact i{color:var(--side-line)}
+.t-sidebar .cv-side .sec{margin-top:18px;margin-bottom:0}
+.t-sidebar .cv-side .sec-title{
+  border-bottom:1px solid var(--side-line);color:var(--side-muted);
+  font-size:9.6px;letter-spacing:.22em;padding-bottom:5px;margin-bottom:9px;
+}
+.t-sidebar .cv-side .item b{color:var(--side-strong,var(--side-ink));font-size:11.6px}
+.t-sidebar .cv-side .time{color:var(--side-muted);font-size:10px}
+.t-sidebar .cv-side .bullets li{color:var(--side-ink);font-size:10.8px}
+.t-sidebar .cv-side .chips span{background:rgba(255,255,255,.12);color:var(--side-ink);border:1px solid var(--side-line)}
+.pd-sky .cv-side .chips span{background:#fff;border-color:var(--side-line);color:var(--side-ink)}
+.t-sidebar .cv-main .sec-title{color:var(--accent)}
+
+/* 窄屏（手机上编辑时）把纸张整体缩小，靠 JS 控制 zoom */

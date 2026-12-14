@@ -1,0 +1,218 @@
+/* ============================================================
+   界面层：把「输入」接到「数据」上，再接到「渲染」上
+   ============================================================ */
+
+const $ = s => document.querySelector(s);
+const PALETTE_COLOR = {
+  'pd-blue': '#2f6fb2', 'pd-navy': '#1e3350', 'pd-ink': '#24282d',
+  'pd-sage': '#6f8464', 'pd-sky': '#2f6fb2', 'pd-cream': '#b3837f'
+};
+
+let state = store.load();
+
+/* 允许用链接指定模板：app.html?preset=sprout */
+const wanted = new URLSearchParams(location.search).get('preset');
+if (wanted && PRESETS.some(p => p.id === wanted)) state.preset = wanted;
+
+/* ---------- 小工具 ---------- */
+let toastTimer;
+function toast(msg) {
+  const el = $('#toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 1900);
+}
+
+let saveTimer;
+function save() {
+  const el = $('#saveState');
+  el.textContent = '保存中…';
+  el.classList.remove('ok');
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => {
+    const ok = store.save(state);
+    const t = new Date();
+    el.textContent = ok ? `已保存 ${String(t.getHours()).padStart(2, '0')}:${String(t.getMinutes()).padStart(2, '0')}` : '保存失败';
+    el.classList.toggle('ok', ok);
+  }, 350);
+}
+
+/* ---------- 渲染 ---------- */
+function paintPreview() {
+  $('#paper').innerHTML = renderResume(state);
+}
+
+function paintChips() {
+  $('#presetChips').innerHTML = PRESETS.map(p => `
+    <button class="pchip ${p.id === state.preset ? 'on' : ''}" data-preset="${p.id}">
+      <i class="dot" style="--c:${PALETTE_COLOR[p.palette]}"></i>${p.name}
+    </button>`).join('');
+}
+
+function paintLists() {
+  Object.keys(LIST_DEFS).forEach(key => {
+    const def = LIST_DEFS[key];
+    const box = $('#list-' + key);
+    if (!box) return;
+    box.innerHTML = state[key].map((item, i) => `
+      <div class="card">
+        <div class="card-head">
+          <span>${def.title} ${i + 1}</span>
+          <button class="del" data-del="${key}:${i}">删除</button>
+        </div>
+        <label class="f">${def.main.l}<input data-path="${key}.${i}.${def.main.k}" value="${esc(item[def.main.k])}" placeholder="${def.main.ph}"></label>
+        ${def.fields.map(f => `
+          <label class="f">${f.l}<input data-path="${key}.${i}.${f.k}" value="${esc(item[f.k])}" placeholder="${f.ph}"></label>`).join('')}
+        <label class="f">${def.detail.l}
+          <textarea data-path="${key}.${i}.detail" rows="3" placeholder="${def.detail.ph}">${esc(item.detail)}</textarea>
+        </label>
+      </div>`).join('');
+  });
+}
+
+function paintForm() {
+  document.querySelectorAll('[data-path]').forEach(el => {
+    if (el.closest('.card')) return;          // 列表项由 paintLists 负责
+    if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') el.value = state[el.dataset.path] ?? '';
+  });
+}
+
+/* 一次完整的「重画」：数据变了才调用 */
+function paintAll() {
+  paintForm();
+  paintLists();
+  paintChips();
+  paintPreview();
+  save();
+}
+
+/* ---------- 输入：改数据 → 重画预览 ---------- */
+const editor = $('#editor');
+
+editor.addEventListener('input', e => {
+  const el = e.target.closest('[data-path]');
+  if (!el) return;
+  const parts = el.dataset.path.split('.');
+  let obj = state;
+  for (let i = 0; i < parts.length - 1; i++) obj = obj[parts[i]];
+  obj[parts[parts.length - 1]] = el.value;
+  paintPreview();     // 只重画纸张，不重画表单（否则光标会丢）
+  save();
+});
+
+editor.addEventListener('click', e => {
+  const addBtn = e.target.closest('[data-add]');
+  if (addBtn) {
+    state[addBtn.dataset.add].push(blankItem(addBtn.dataset.add));
+    paintLists();
+    paintPreview();
+    save();
+    return;
+  }
+  const delBtn = e.target.closest('[data-del]');
+  if (delBtn) {
+    const [key, idx] = delBtn.dataset.del.split(':');
+    state[key].splice(Number(idx), 1);
+    paintLists();
+    paintPreview();
+    save();
+  }
+});
+
+/* 点模板按钮 */
+function choosePreset(id) {
+  if (!getPreset(id)) return;
+  state.preset = id;
+  paintChips();
+  paintPreview();
+  save();
+}
+document.addEventListener('click', e => {
+  const chip = e.target.closest('.pchip[data-preset]');
+  if (chip) choosePreset(chip.dataset.preset);
+});
+
+/* ---------- 模板库弹层 ---------- */
+function glyph(p) {
+  const c = PALETTE_COLOR[p.palette];
+  if (p.layout === 'sidebar') {
+    const sideBg = p.palette === 'pd-sky' ? '#e9f2fb' : c;
+    return `<div class="glyph g-sidebar" style="--gc:${c}">
+      <div class="gl-side" style="background:${sideBg}"></div>
+      <div class="gl-main"><div class="gl-t"></div><div class="gl-l" style="width:88%"></div><div class="gl-l" style="width:70%"></div><div class="gl-l" style="width:80%"></div><div class="gl-l" style="width:52%"></div></div>
+    </div>`;
+  }
+  if (p.layout === 'timeline') {
+    return `<div class="glyph g-timeline" style="--gc:${c}">
+      <div class="gl-band"></div>
+      <div class="gl-l" style="width:62%"></div><div class="gl-l" style="width:80%"></div><div class="gl-l" style="width:48%"></div>
+    </div>`;
+  }
+  return `<div class="glyph g-classic" style="--gc:${c}">
+    <div class="gl-t"></div><div class="gl-l" style="width:52%"></div>
+    <div class="gl-r"></div><div class="gl-r w60"></div><div class="gl-r" style="width:88%"></div>
+  </div>`;
+}
+
+let galleryTag = '全部';
+
+function paintGallery() {
+  $('#galleryFilters').innerHTML = PRESET_TAGS.map(t =>
+    `<button class="chip ${t === galleryTag ? 'on' : ''}" data-tag="${t}">${t}</button>`).join('');
+  const list = PRESETS.filter(p => galleryTag === '全部' || p.tags.includes(galleryTag));
+  $('#galleryGrid').innerHTML = list.map(p => `
+    <button class="g-card ${p.id === state.preset ? 'on' : ''}" data-preset="${p.id}">
+      ${glyph(p)}
+      <h3>${p.name} <small>${p.en}</small></h3>
+      <p>${p.note}</p>
+      <div class="g-tags">${p.tags.map(t => `<i>${t}</i>`).join('')}</div>
+    </button>`).join('') || '<p style="color:var(--muted);font-size:13px">这个分类下暂时没有模板。</p>';
+}
+
+const gallery = $('#gallery');
+function openGallery() {
+  galleryTag = '全部';
+  paintGallery();
+  gallery.hidden = false;
+}
+function closeGallery() { gallery.hidden = true; }
+$('#btnGallery').addEventListener('click', openGallery);
+$('#btnGallery2').addEventListener('click', openGallery);
+$('#btnCloseGallery').addEventListener('click', closeGallery);
+gallery.addEventListener('click', e => {
+  if (e.target === gallery) { closeGallery(); return; }   // 点背景关闭
+  const tag = e.target.closest('[data-tag]');
+  if (tag) { galleryTag = tag.dataset.tag; paintGallery(); }
+  const card = e.target.closest('.g-card');
+  if (card) { choosePreset(card.dataset.preset); closeGallery(); toast('已换成「' + getPreset(card.dataset.preset).name + '」'); }
+});
+
+/* ---------- 顶栏按钮 ---------- */
+$('#btnPrint').addEventListener('click', () => window.print());
+$('#btnExport').addEventListener('click', () => { store.export(state); toast('已导出 JSON 备份'); });
+
+$('#fileImport').addEventListener('change', async e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  try {
+    state = await store.importFile(file);
+    paintAll();
+    toast('导入成功');
+  } catch (err) {
+    toast('这个文件不是有效的 JSON');
+  }
+  e.target.value = '';
+});
+
+$('#btnReset').addEventListener('click', () => {
+  if (!confirm('会清空当前填写的内容，换成示例，确定吗？')) return;
+  state = store.reset();
+  paintAll();
+  toast('已恢复示例');
+});
+
+/* ---------- 启动 ---------- */
+paintAll();
+/* 用链接直接打开模板库：app.html?gallery=1 */
+if (new URLSearchParams(location.search).get('gallery')) openGallery();

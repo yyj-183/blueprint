@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="蓝图 Blueprint：填一次信息，得到一份 A4 简历。数据只存在你自己的浏览器里。">
+<title>蓝图 Blueprint · 简历生成器</title>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/templates.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="brand" href="index.html"><span class="brand-mark">✿</span> 蓝图 <span style="font-weight:400;color:var(--faint);font-size:12px">Blueprint</span></a>
+  <div class="nav-links">
+    <a href="#templates">模板</a>
+    <a href="#how">怎么用</a>
+    <a href="#about">关于</a>
+  </div>
+  <a class="btn sm" href="app.html">开始制作</a>
+</nav>
+
+<main class="wrap">
+
+  <!-- ================= Hero ================= -->
+  <section class="hero">
+    <div>
+      <p class="eyebrow">Resume, made simple</p>
+      <h1>填一次信息，<br>得到一份<em>读得完</em>的简历。</h1>
+      <p class="hero-sub">
+        不用套 Word 模板，不用调表格对齐。六个版式、六个气质，选一个最像你的，填完直接导出 PDF。
+        所有数据只留在这台电脑的浏览器里。
+      </p>
+      <div class="hero-actions">
+        <a class="btn" href="app.html">开始制作 →</a>
+        <a class="btn ghost" href="app.html?preset=sprout">先看看「没有实习」怎么写</a>
+      </div>
+      <p class="hero-note">不用登录 · 不用上传 · 免费</p>
+    </div>
+
+    <div class="hero-art">
+      <div class="paper-mock">
+        <div class="pm-bar b1"></div>
+        <div class="pm-bar b2"></div>
+        <div class="pm-bar b3"></div>
+        <div class="pm-sec">
+          <i></i><i></i><i></i>
+        </div>
+        <div class="pm-sec">
+          <i></i><i></i><i></i><i></i>
+        </div>
+        <div class="pm-sec">
+          <i></i><i></i><i></i>
+        </div>
+        <div class="pm-badge">A4 · 一键导出 PDF</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 三个卖点 ================= -->
+  <section class="facts">
+    <div class="fact"><span class="ico">🔒</span><b>数据不出本机</b><span>没有服务器，没有账号，没有上传。关掉浏览器，内容还在你自己的电脑里。</span></div>
+    <div class="fact"><span class="ico">🧩</span><b>六套版式，一份数据</b><span>同一份内容，随时换模板。不用为了换版式重新填一遍。</span></div>
+    <div class="fact"><span class="ico">📄</span><b>真·A4 排版</b><span>浏览器直接打印成 PDF，文字可选中、可搜索，HR 的简历系统也能正常解析。</span></div>
+  </section>
+
+  <!-- ================= 模板墙 ================= -->
+  <section class="block" id="templates">
+    <div class="sec-head">
+      <h2>先选一个「先说什么」</h2>
+      <p>同样的经历，讲法不同，读起来完全不同。差别不在排版，在顺序。</p>
+    </div>
+
+    <div class="gallery">
+      <a class="tpl-card" href="app.html?preset=blueprint">
+        <div class="glyph g-classic" style="--gc:#2f6fb2">
+          <div class="gl-t"></div><div class="gl-l" style="width:50%"></div>
+          <div class="gl-r"></div><div class="gl-r w60"></div><div class="gl-r" style="width:86%"></div>
+        </div>
+        <h3>蓝图 <small>BLUEPRINT</small></h3>
+        <p>干净的单栏，经历在前。第一次投递、互联网网申最稳。</p>
+      </a>
+
+      <a class="tpl-card" href="app.html?preset=steady">
+        <div class="glyph g-sidebar" style="--gc:#1e3350">
+          <div class="gl-side"></div>
+          <div class="gl-main"><div class="gl-t"></div><div class="gl-l" style="width:90%"></div><div class="gl-l" style="width:72%"></div><div class="gl-l" style="width:84%"></div></div>
+        </div>
+        <h3>稳固 <small>STEADY</small></h3>
+        <p>深色侧栏，证书和技能在左。国企、银行、考公、教师岗。</p>
+      </a>
+
+      <a class="tpl-card" href="app.html?preset=folio">
+        <div class="glyph g-classic" style="--gc:#24282d">
+          <div class="gl-t"></div><div class="gl-l" style="width:56%"></div>
+          <div class="gl-r"></div><div class="gl-r w60"></div><div class="gl-r" style="width:92%"></div>
+        </div>
+        <h3>书卷 <small>FOLIO</small></h3>
+        <p>宋体 + 教育前置。保研、考研复试、科研助理。</p>
+      </a>
+
+      <a class="tpl-card" href="app.html?preset=sprout">
+        <div class="glyph g-timeline" style="--gc:#6f8464">
+          <div class="gl-band"></div>
+          <div class="gl-l" style="width:64%"></div><div class="gl-l" style="width:82%"></div><div class="gl-l" style="width:50%"></div>
+        </div>
+        <h3>生长 <small>SPROUT</small></h3>
+        <p>时间轴串起项目与社团。还没有实习？这套不露怯。</p>
+      </a>
+
+      <a class="tpl-card" href="app.html?preset=breeze">
+        <div class="glyph g-sidebar" style="--gc:#2f6fb2">
+          <div class="gl-side" style="background:#e9f2fb"></div>
+          <div class="gl-main"><div class="gl-t"></div><div class="gl-l" style="width:88%"></div><div class="gl-l" style="width:76%"></div><div class="gl-l" style="width:60%"></div></div>
+        </div>
+        <h3>微风 <small>BREEZE</small></h3>
+        <p>浅蓝双栏，亲切但不轻浮。想让人记住你的时候。</p>
+      </a>
+
+      <a class="tpl-card" href="app.html?preset=paper">
+        <div class="glyph g-timeline" style="--gc:#b3837f">
+          <div class="gl-band" style="background:linear-gradient(120deg,#fdf5f0,#f7e7e0)"></div>
+          <div class="gl-l" style="width:58%"></div><div class="gl-l" style="width:78%"></div><div class="gl-l" style="width:66%"></div>
+        </div>
+        <h3>纸感 <small>PAPER</small></h3>
+        <p>暖色衬线，像一本小册子。设计、新媒体、广告、教育。</p>
+      </a>
+    </div>
+  </section>
+
+  <!-- ================= 怎么用 ================= -->
+  <section class="block alt" id="how">
+    <div class="wrap" style="padding:0">
+      <div class="sec-head">
+        <h2>三步，十分钟</h2>
+        <p>不需要注册，不需要装软件。</p>
+      </div>
+      <div class="steps">
+        <div class="step"><b>STEP 01</b><h3>选一个版式</h3><p>先按「你更想突出什么」挑：经历、学术、还是项目。选错了也没关系，随时换。</p></div>
+        <div class="step"><b>STEP 02</b><h3>照着问题填</h3><p>每一栏都有提示。不知道写什么，就看示例里的那几句是怎么写的。</p></div>
+        <div class="step"><b>STEP 03</b><h3>导出 PDF</h3><p>点「打印 / 存为 PDF」，目标选另存为 PDF，页边距选「无」，勾选背景图形。</p></div>
+      </div>
+      <div style="text-align:center;margin-top:34px">
+        <a class="btn" href="app.html">现在开始 →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 关于 ================= -->
+  <section class="block" id="about">
+    <div class="sec-head">
+      <h2>关于这个小工具</h2>
+      <p>它来自一个真实的困扰：站在招聘会门口，打开 Word，不知道第一行写什么。</p>
+    </div>
+    <div style="max-width:640px;margin:0 auto;font-size:14px;color:var(--muted);line-height:2;text-align:center">
+      蓝图是一个纯前端的小工具，没有后端、没有账号。你的信息只保存在浏览器里，
+      换电脑时用「导出数据」带走。<br>
+      如果你愿意，也可以把它当作一个起点——代码是开源的，欢迎自己改。
+    </div>
+  </section>
+
+  <footer>
+    <span>蓝图 Blueprint</span><span class="dot">·</span>
+    <span>纯静态 · 无后端 · 数据不出本机</span><span class="dot">·</span>
+    <a href="app.html">开始制作</a>
+  </footer>
+</main>
+
+</body>
+</html>

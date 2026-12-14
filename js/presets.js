@@ -1,0 +1,64 @@
+/* ============================================================
+   六个预设 = 布局 × 配色 × 字体 × 章节顺序
+   这就是「217 套模板」的真相：不是 217 个页面，是四个参数。
+   想加新模板？复制一条，改 layout / palette / order 就行。
+   ============================================================ */
+
+const PRESETS = [
+  {
+    id: 'blueprint',
+    name: '蓝图', en: 'BLUEPRINT',
+    layout: 'classic', palette: 'pd-blue', font: 'sans',
+    tags: ['清新', '通用'],
+    note: '第一次投递、互联网网申。干净、清楚、HR 一眼能读完。',
+    order: ['summary', 'experience', 'projects', 'campus', 'education', 'skills', 'honors']
+  },
+  {
+    id: 'steady',
+    name: '稳固', en: 'STEADY',
+    layout: 'sidebar', palette: 'pd-navy', font: 'sans',
+    tags: ['正式', '通用'],
+    note: '国企、银行、考公、教师岗。深色侧栏，稳。',
+    order: ['summary', 'experience', 'projects', 'campus', 'education', 'skills', 'honors'],
+    side: ['skills', 'education', 'honors']
+  },
+  {
+    id: 'folio',
+    name: '书卷', en: 'FOLIO',
+    layout: 'classic', palette: 'pd-ink', font: 'serif',
+    tags: ['学术'],
+    note: '保研、考研复试、科研助理。宋体 + 教育前置，把 GPA 放在最显眼的位置。',
+    order: ['summary', 'education', 'honors', 'projects', 'experience', 'skills']
+  },
+  {
+    id: 'sprout',
+    name: '生长', en: 'SPROUT',
+    layout: 'timeline', palette: 'pd-sage', font: 'sans',
+    tags: ['无实习', '通用'],
+    note: '还没有实习、但项目和社团不少。时间轴让「做过的事」看起来有分量。',
+    order: ['summary', 'projects', 'campus', 'experience', 'education', 'skills', 'honors']
+  },
+  {
+    id: 'breeze',
+    name: '微风', en: 'BREEZE',
+    layout: 'sidebar', palette: 'pd-sky', font: 'sans',
+    tags: ['清新', '通用'],
+    note: '浅蓝双栏，最接近你主页的气质。想显得亲切但又不失专业时用。',
+    order: ['summary', 'projects', 'experience', 'campus', 'education', 'skills', 'honors'],
+    side: ['skills', 'education', 'honors']
+  },
+  {
+    id: 'paper',
+    name: '纸感', en: 'PAPER',
+    layout: 'timeline', palette: 'pd-cream', font: 'serif',
+    tags: ['创意', '通用'],
+    note: '设计、新媒体、广告、教育。暖色 + 衬线，像一本小册子。',
+    order: ['summary', 'projects', 'campus', 'experience', 'education', 'skills', 'honors']
+  }
+];
+
+const PRESET_TAGS = ['全部', '清新', '正式', '学术', '无实习', '创意', '通用'];
+
+function getPreset(id) {
+  return PRESETS.find(p => p.id === id) || PRESETS[0];
+}
