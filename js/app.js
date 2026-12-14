@@ -9,7 +9,12 @@ const PALETTE_COLOR = {
   'pd-morandi': '#8f7f88', 'pd-inkwash': '#3d4441', 'pd-lively': '#d9773f'
 };
 
-let state = store.load();
+/* 多份简历：library.items 里存着全部简历，state 永远是「当前打开的那一份」的数据 */
+let library = loadLibrary();
+function activeItem() {
+  return library.items.find(i => i.id === library.activeId) || library.items[0];
+}
+let state = activeItem().data;
 
 /* 允许用链接指定模板：app.html?preset=sprout */
 const wanted = new URLSearchParams(location.search).get('preset');
@@ -32,7 +37,10 @@ function save() {
   el.classList.remove('ok');
   clearTimeout(saveTimer);
   saveTimer = setTimeout(() => {
-    const ok = store.save(state);
+    const it = activeItem();
+    it.data = state;
+    it.updatedAt = Date.now();
+    const ok = saveLibrary(library);
     const t = new Date();
     el.textContent = ok ? `已保存 ${String(t.getHours()).padStart(2, '0')}:${String(t.getMinutes()).padStart(2, '0')}` : '保存失败';
     el.classList.toggle('ok', ok);
@@ -213,7 +221,119 @@ $('#btnReset').addEventListener('click', () => {
   toast('已恢复示例');
 });
 
+/* ---------- 我的简历：同时保存多份 ---------- */
+const libModal = $('#library');
+function fmtTime(ts) {
+  const d = new Date(ts);
+  return `${d.getMonth() + 1}月${d.getDate()}日 ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+}
+
+function renderLibrary() {
+  $('#libList').innerHTML = library.items.map(it => `
+    <div class="lib-item ${it.id === library.activeId ? 'on' : ''}">
+      <button class="lib-open" data-open="${it.id}">
+        <b>${esc(it.title)}</b>
+        <span>${esc(it.data.name || '未填姓名')} · ${getPreset(it.data.preset).name} · ${fmtTime(it.updatedAt)}${it.id === library.activeId ? ' · 当前' : ''}</span>
+      </button>
+      <div class="lib-ops">
+        <button data-dup="${it.id}">复制</button>
+        <button data-rename="${it.id}">改名</button>
+        <button data-rm="${it.id}">删除</button>
+      </div>
+    </div>`).join('');
+}
+
+function openLibrary() { renderLibrary(); libModal.hidden = false; }
+function closeLibrary() { libModal.hidden = true; }
+
+function switchTo(id) {
+  const it = library.items.find(i => i.id === id);
+  if (!it) return;
+  library.activeId = id;
+  state = it.data;
+  saveLibrary(library);
+  paintAll();
+  closeLibrary();
+  toast('已切换到「' + it.title + '」');
+}
+
+$('#btnLibrary').addEventListener('click', openLibrary);
+$('#btnCloseLib').addEventListener('click', closeLibrary);
+libModal.addEventListener('click', e => {
+  if (e.target === libModal) { closeLibrary(); return; }
+
+  const open = e.target.closest('[data-open]');
+  if (open) { switchTo(open.dataset.open); return; }
+
+  const dup = e.target.closest('[data-dup]');
+  if (dup) {
+    const src = library.items.find(i => i.id === dup.dataset.dup);
+    if (!src) return;
+    const copy = makeItem(JSON.parse(JSON.stringify(src.data)), src.title + ' 副本');
+    library.items.splice(library.items.indexOf(src) + 1, 0, copy);
+    library.activeId = copy.id;
+    state = copy.data;
+    saveLibrary(library);
+    paintAll();
+    closeLibrary();
+    toast('已复制并打开副本');
+    return;
+  }
+
+  const ren = e.target.closest('[data-rename]');
+  if (ren) {
+    const it = library.items.find(i => i.id === ren.dataset.rename);
+    if (!it) return;
+    const name = prompt('给这份简历起个名字（方便区分投不同岗位的版本）', it.title);
+    if (name === null) return;
+    it.title = name.trim() || it.title;
+    saveLibrary(library);
+    renderLibrary();
+    return;
+  }
+
+  const rm = e.target.closest('[data-rm]');
+  if (rm) {
+    const it = library.items.find(i => i.id === rm.dataset.rm);
+    if (!it) return;
+    if (library.items.length <= 1) { toast('至少留一份简历哦'); return; }
+    if (!confirm(`确定删除「${it.title}」吗？删除后找不回来。`)) return;
+    library.items = library.items.filter(x => x.id !== it.id);
+    if (library.activeId === it.id) {
+      library.activeId = library.items[0].id;
+      state = activeItem().data;
+      paintAll();
+    }
+    saveLibrary(library);
+    renderLibrary();
+  }
+});
+
+$('#btnNewResume').addEventListener('click', () => {
+  const it = makeItem(emptyResume(), '新简历');
+  library.items.push(it);
+  library.activeId = it.id;
+  state = it.data;
+  saveLibrary(library);
+  paintAll();
+  closeLibrary();
+  toast('已新建一份空白简历');
+});
+
+$('#btnNewSample').addEventListener('click', () => {
+  const it = makeItem(SAMPLE, '示例简历');
+  library.items.push(it);
+  library.activeId = it.id;
+  state = it.data;
+  saveLibrary(library);
+  paintAll();
+  closeLibrary();
+  toast('已用示例新建一份');
+});
+
 /* ---------- 启动 ---------- */
 paintAll();
 /* 用链接直接打开模板库：app.html?gallery=1 */
 if (new URLSearchParams(location.search).get('gallery')) openGallery();
+/* 用链接直接打开「我的简历」：app.html?library=1 */
+if (new URLSearchParams(location.search).get('library')) openLibrary();

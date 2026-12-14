@@ -131,3 +131,62 @@ const store = {
     return normalize(SAMPLE);
   }
 };
+
+/* ============================================================
+   多份简历（v2）：一个「简历库」存在 localStorage 里
+   { activeId, items: [ { id, title, updatedAt, data } ] }
+   旧版本只有一份简历（blueprint-resume-v1），会自动迁移成第一份。
+   ============================================================ */
+const LIB_KEY = 'blueprint-library-v2';
+const LEGACY_KEY = 'blueprint-resume-v1';
+
+function newId() {
+  return 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+}
+
+function emptyResume() {
+  return normalize({
+    preset: 'blueprint', name: '', title: '', phone: '', email: '', city: '', link: '',
+    summary: '', education: [], experience: [], projects: [], campus: [], skills: '', honors: ''
+  });
+}
+
+function makeItem(data, title) {
+  const d = normalize(data);
+  return {
+    id: newId(),
+    title: title || ((d.name || '未命名') + ' 的简历'),
+    updatedAt: Date.now(),
+    data: d
+  };
+}
+
+function loadLibrary() {
+  try {
+    const raw = localStorage.getItem(LIB_KEY);
+    if (raw) {
+      const lib = JSON.parse(raw);
+      if (lib && Array.isArray(lib.items) && lib.items.length) {
+        lib.items = lib.items.map(it => ({
+          id: it.id || newId(),
+          title: it.title || '未命名简历',
+          updatedAt: it.updatedAt || Date.now(),
+          data: normalize(it.data)
+        }));
+        if (!lib.items.some(i => i.id === lib.activeId)) lib.activeId = lib.items[0].id;
+        return lib;
+      }
+    }
+  } catch (e) { /* 读不到就重建 */ }
+
+  /* 迁移：旧版本只有一份简历 */
+  let old = null;
+  try { const raw = localStorage.getItem(LEGACY_KEY); if (raw) old = JSON.parse(raw); } catch (e) {}
+  const item = old ? makeItem(old) : makeItem(SAMPLE, '示例简历');
+  return { activeId: item.id, items: [item] };
+}
+
+function saveLibrary(lib) {
+  try { localStorage.setItem(LIB_KEY, JSON.stringify(lib)); return true; }
+  catch (e) { return false; }
+}

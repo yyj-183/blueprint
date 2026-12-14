@@ -12,11 +12,13 @@
 
 <!-- ================= 顶栏 ================= -->
 <header class="app-bar">
+  <a class="back" href="index.html">← 首页</a>
   <a class="brand" href="index.html">
     <span class="brand-mark">✿</span> 蓝图 <span style="font-weight:400;color:var(--faint);font-size:12px">Blueprint</span>
   </a>
   <span class="save-state" id="saveState">已保存</span>
   <div class="spacer"></div>
+  <button class="btn ghost sm" id="btnLibrary">我的简历</button>
   <button class="btn ghost sm" id="btnGallery">模板库</button>
   <button class="btn ghost sm" id="btnExport">导出数据</button>
   <label class="btn ghost sm" style="margin:0">导入<input type="file" id="fileImport" accept=".json,application/json" hidden></label>
@@ -127,6 +129,22 @@
       <div class="g-filters" id="galleryFilters"></div>
     </div>
     <div class="g-grid" id="galleryGrid"></div>
+  </div>
+</div>
+
+<!-- ================= 我的简历弹层 ================= -->
+<div class="modal" id="library" hidden>
+  <div class="modal-box" style="width:min(580px,100%)">
+    <button class="g-close" id="btnCloseLib">✕</button>
+    <div class="g-head">
+      <h2>我的简历</h2>
+      <p>都保存在这台电脑的浏览器里。投不同岗位可以建多份，互不影响。换电脑时用「导出数据」带走。</p>
+    </div>
+    <div class="lib-list" id="libList"></div>
+    <div class="lib-actions">
+      <button class="btn sm" id="btnNewResume">+ 新建空白简历</button>
+      <button class="btn ghost sm" id="btnNewSample">用示例新建</button>
+    </div>
   </div>
 </div>
 
