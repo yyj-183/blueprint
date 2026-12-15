@@ -110,6 +110,7 @@ function coverHTML(state, preset) {
   return `<article class="paper cv-cover ${preset.palette}">
     <img class="cover-wash" src="assets/wash.svg" alt="">
     <img class="cover-floral" src="assets/floral-corner.svg" alt="">
+    <img class="cover-floral-2" src="assets/floral-corner.svg" alt="">
     <div class="cover-inner">
       <p class="cover-kicker">PERSONAL RESUME</p>
       <h1 class="cover-name">${esc(state.name) || '你的姓名'}</h1>

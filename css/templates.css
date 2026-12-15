@@ -165,6 +165,10 @@
 }
 .cover-wash{position:absolute;left:-8%;top:-10%;width:70%;z-index:0;opacity:.95;pointer-events:none}
 .cover-floral{position:absolute;right:-5%;bottom:-6%;width:56%;z-index:1;opacity:.95;pointer-events:none}
+.cover-floral-2{
+  position:absolute;left:-4%;top:-5%;width:44%;z-index:1;opacity:.9;
+  transform:rotate(180deg);pointer-events:none;
+}
 
 /* 正文页的水彩底纹（可选） */
 .paper.has-wash .wash-bg{
