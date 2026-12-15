@@ -108,6 +108,12 @@ function onEdit(e) {
   let obj = state;
   for (let i = 0; i < parts.length - 1; i++) obj = obj[parts[i]];
   obj[parts[parts.length - 1]] = el.type === 'checkbox' ? el.checked : el.value;
+
+  /* 勾选「加一页自荐信」但正文还是空的：自动填一段通用示例 */
+  if (el.dataset.path === 'letterOn' && el.checked && !state.letter.trim()) {
+    state.letter = LETTER_SAMPLES[0].text;
+    paintForm();
+  }
   paintPreview();     // 只重画纸张，不重画表单（否则光标会丢）
   save();
 }
@@ -335,7 +341,26 @@ $('#btnNewSample').addEventListener('click', () => {
   toast('已用示例新建一份');
 });
 
+/* ---------- 自荐信示例 ---------- */
+function paintLetterSamples() {
+  const sel = $('#letterSample');
+  if (!sel) return;
+  sel.innerHTML = LETTER_SAMPLES.map(s => `<option value="${s.id}">${esc(s.label)}</option>`).join('');
+}
+
+$('#btnApplySample').addEventListener('click', () => {
+  const id = $('#letterSample').value;
+  const sample = LETTER_SAMPLES.find(s => s.id === id) || LETTER_SAMPLES[0];
+  state.letter = sample.text;
+  state.letterOn = true;
+  paintForm();
+  paintPreview();
+  save();
+  toast('已套用示例，记得把【】里的内容改成自己的');
+});
+
 /* ---------- 启动 ---------- */
+paintLetterSamples();
 paintAll();
 /* 用链接直接打开模板库：app.html?gallery=1 */
 if (new URLSearchParams(location.search).get('gallery')) openGallery();

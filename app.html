@@ -62,19 +62,36 @@
     </details>
 
     <details class="ed-sec" open>
-      <summary>封面与花饰</summary>
+      <summary>封面 / 自荐信 / 尾页</summary>
       <div class="ed-body">
         <label class="f" style="display:flex;align-items:center;gap:8px;margin-bottom:12px">
           <input type="checkbox" data-path="cover" style="width:auto;display:inline-block;margin:0">
-          加一页封面（多页简历）
+          加一页封面
         </label>
-        <label class="f">花饰
+        <label class="f">正文底纹
           <select data-path="decor">
             <option value="none">不加底纹（干净）</option>
             <option value="wash">水彩底纹（淡蓝色晕染）</option>
           </select>
         </label>
-        <p class="ed-hint">封面会自动带上浅蓝水彩和花束；花饰是原创矢量图，放大不糊。打印时记得勾选「背景图形」。</p>
+        <p class="ed-hint">正式类模板（蓝图 / 稳固 / 书卷 / 水墨）的封面是素净款；创意类模板自动带水彩花饰。打印时记得勾选「背景图形」。</p>
+
+        <label class="f" style="display:flex;align-items:center;gap:8px;margin:14px 0 10px">
+          <input type="checkbox" data-path="letterOn" style="width:auto;display:inline-block;margin:0">
+          加一页自荐信
+        </label>
+        <label class="f">自荐信示例（按人群选）
+          <select id="letterSample"></select>
+        </label>
+        <button class="ed-add" type="button" id="btnApplySample" style="margin-bottom:10px">套用这段示例 →</button>
+        <label class="f">自荐信正文（每行一段）
+          <textarea data-path="letter" rows="7" placeholder="勾选「加一页自荐信」会自动填一段示例；也可以直接改写。"></textarea>
+        </label>
+
+        <label class="f" style="display:flex;align-items:center;gap:8px;margin:14px 0 4px">
+          <input type="checkbox" data-path="closing" style="width:auto;display:inline-block;margin:0">
+          加一页尾页（感谢阅读）
+        </label>
       </div>
     </details>
 

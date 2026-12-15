@@ -104,13 +104,14 @@ function contentHTML(state, preset) {
   </article>`;
 }
 
-/* 封面页：单独一页，只在 state.cover 为 true 时出现 */
+/* 封面页：素净（plain）或水彩花饰（floral），由模板的 coverStyle 决定 */
 function coverHTML(state, preset) {
   const items = [state.phone, state.email, state.city, state.link].filter(hasText).map(esc);
-  return `<article class="paper cv-cover ${preset.palette}">
-    <img class="cover-wash" src="assets/wash.svg" alt="">
+  const floral = preset.coverStyle === 'floral';
+  return `<article class="paper cv-cover ${preset.palette} ${floral ? 'is-floral' : 'is-plain'}">
+    ${floral ? `<img class="cover-wash" src="assets/wash.svg" alt="">
     <img class="cover-floral" src="assets/floral-corner.svg" alt="">
-    <img class="cover-floral-2" src="assets/floral-corner.svg" alt="">
+    <img class="cover-floral-2" src="assets/floral-corner.svg" alt="">` : ''}
     <div class="cover-inner">
       <p class="cover-kicker">PERSONAL RESUME</p>
       <h1 class="cover-name">${esc(state.name) || '你的姓名'}</h1>
@@ -122,8 +123,64 @@ function coverHTML(state, preset) {
   </article>`;
 }
 
-/* 总入口：封面（可选）+ 正文 */
+/* 日期：2026 年 12 月 */
+function dateLabel() {
+  const d = new Date();
+  return `${d.getFullYear()} 年 ${d.getMonth() + 1} 月`;
+}
+
+/* 自荐信页：每行一段，称呼 / 此致敬礼 / 署名自动生成 */
+function letterHTML(state, preset) {
+  const paragraphs = linesOf(state.letter);
+  if (!state.letterOn || !paragraphs.length) return '';
+  const floral = preset.coverStyle === 'floral';
+  return `<article class="paper cv-letter ${preset.palette} ${floral ? 'has-wash' : ''}">
+    ${floral ? '<img class="wash-bg" src="assets/wash.svg" alt="">' : ''}
+    <header class="letter-head">
+      <h2>自 荐 信</h2>
+      <p>COVER LETTER</p>
+    </header>
+    <div class="letter-body">
+      <p class="letter-salute">尊敬的招聘负责人：</p>
+      <p>您好！</p>
+      ${paragraphs.map(p => `<p>${esc(p)}</p>`).join('')}
+      <p class="letter-end">此致</p>
+      <p class="letter-honor">敬礼！</p>
+      <div class="letter-sign">
+        <p>${esc(state.name || '您的姓名')}</p>
+        <p>${dateLabel()}</p>
+      </div>
+    </div>
+  </article>`;
+}
+
+/* 尾页：感谢阅读 */
+function closingHTML(state, preset) {
+  if (!state.closing) return '';
+  const floral = preset.coverStyle === 'floral';
+  const items = [state.phone, state.email, state.city].filter(hasText).map(esc);
+  return `<article class="paper cv-cover cv-ending ${preset.palette} ${floral ? 'is-floral' : 'is-plain'}">
+    ${floral ? `<img class="cover-wash" src="assets/wash.svg" alt="">
+    <img class="cover-floral" src="assets/floral-corner.svg" alt="">
+    <img class="cover-floral-2" src="assets/floral-corner.svg" alt="">` : ''}
+    <div class="cover-inner">
+      <p class="cover-kicker">THANK YOU</p>
+      <h2 class="ending-title">感 谢 阅 读</h2>
+      <p class="ending-sub">期待与您进一步交流</p>
+      <span class="cover-rule"></span>
+      ${items.length ? `<p class="cover-contact">${items.join(' · ')}</p>` : ''}
+    </div>
+    <p class="cover-foot">${esc(state.name || '')}</p>
+  </article>`;
+}
+
+/* 总入口：封面 → 正文 → 自荐信 → 尾页（都可选） */
 function renderResume(state) {
   const preset = getPreset(state.preset);
-  return (state.cover ? coverHTML(state, preset) : '') + contentHTML(state, preset);
+  return [
+    state.cover ? coverHTML(state, preset) : '',
+    contentHTML(state, preset),
+    letterHTML(state, preset),
+    closingHTML(state, preset)
+  ].join('');
 }

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>四页预览（封面 / 正文 / 自荐信 / 尾页）</title>
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/templates.css">
+<style>
+  body{margin:0;padding:28px;background:#eef3f9;display:flex;flex-direction:column;align-items:center;gap:28px}
+  #out{display:flex;flex-direction:column;align-items:center;gap:28px}
+  #out .paper{box-shadow:0 14px 40px rgba(35,70,105,.16)}
+  .note{font-size:12px;color:#8a97a6;margin-bottom:4px}
+</style>
+</head>
+<body>
+<p class="note">开发用预览页：把四种页面一次画出来，方便检查排版。不是给用户看的。</p>
+<div id="out"></div>
+<script src="../js/data.js"></script>
+<script src="../js/presets.js"></script>
+<script src="../js/render.js"></script>
+<script>
+  const preset = new URLSearchParams(location.search).get('preset') || 'breeze';
+  const s = normalize(Object.assign({}, SAMPLE, {
+    preset,
+    cover: true, letterOn: true, letter: LETTER_SAMPLES[0].text, closing: true
+  }));
+  document.getElementById('out').innerHTML = renderResume(s);
+</script>
+</body>
+</html>

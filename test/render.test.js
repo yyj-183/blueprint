@@ -6,7 +6,7 @@ const vm = require('vm');
 const dir = process.argv[2] || path.join(__dirname, '..');
 const files = ['js/data.js', 'js/presets.js', 'js/render.js'];
 const src = files.map(f => fs.readFileSync(path.join(dir, f), 'utf8')).join('\n');
-const code = src + '\n;({ renderResume, PRESETS, SAMPLE, normalize, blankItem, LIST_DEFS, esc, linesOf });';
+const code = src + '\n;({ renderResume, PRESETS, SAMPLE, normalize, blankItem, LIST_DEFS, esc, linesOf, LETTER_SAMPLES });';
 
 const sandbox = { console, localStorage: { getItem: () => null, setItem: () => {} }, Blob: function () {}, URL: {} };
 vm.createContext(sandbox);
@@ -64,6 +64,21 @@ if (noCover.includes('cv-cover')) fail('cover:false 时不应出现封面');
 const wash = api.renderResume(api.normalize(Object.assign({}, api.SAMPLE, { preset: 'morandi', cover: false, decor: 'wash' })));
 if (!wash.includes('wash-bg')) fail('decor:wash 时没有水彩底纹');
 console.log('封面 / 花饰：通过');
+
+// 5.5 四页组合：封面 + 正文 + 自荐信 + 尾页
+const four = api.renderResume(api.normalize(Object.assign({}, api.SAMPLE, {
+  preset: 'breeze', cover: true, letterOn: true, letter: api.LETTER_SAMPLES[0].text, closing: true
+})));
+if ((four.match(/<article/g) || []).length !== 4) fail('四页组合应当有 4 页');
+if (!four.includes('自 荐 信')) fail('缺少自荐信页');
+if (!four.includes('敬礼！')) fail('自荐信缺少结尾');
+if (!four.includes('感 谢 阅 读')) fail('缺少尾页');
+const plainCover = api.renderResume(api.normalize(Object.assign({}, api.SAMPLE, { preset: 'blueprint', cover: true, letterOn: false, closing: false })));
+if (!plainCover.includes('is-plain')) fail('蓝图封面应为素净款');
+if (plainCover.includes('cover-floral')) fail('素净封面不应带花饰');
+const floralCover = api.renderResume(api.normalize(Object.assign({}, api.SAMPLE, { preset: 'breeze', cover: true, letterOn: false, closing: false })));
+if (!floralCover.includes('cover-floral')) fail('创意模板封面应带花饰');
+console.log('多页组合（封面/正文/自荐信/尾页）：通过');
 
 // 6. 六个预设的布局/配色组合不重复
 const combos = api.PRESETS.map(p => p.layout + '|' + p.palette);
