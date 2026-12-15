@@ -71,10 +71,10 @@ const BUILDERS = {
   }
 };
 
-/* 主函数：换一个预设，只是换 class + 换章节顺序 */
-function renderResume(state) {
-  const preset = getPreset(state.preset);
-  const cls = `paper ${preset.palette} t-${preset.layout}`;
+/* 正文页：换一个预设，只是换 class + 换章节顺序 */
+function contentHTML(state, preset) {
+  const cls = `paper ${preset.palette} t-${preset.layout}` + (state.decor === 'wash' ? ' has-wash' : '');
+  const wash = state.decor === 'wash' ? '<img class="wash-bg" src="assets/wash.svg" alt="">' : '';
   const contactItems = [state.phone, state.email, state.city, state.link].filter(hasText).map(esc);
   const nameBlock = `<h1 class="cv-name">${esc(state.name) || '你的姓名'}</h1>
     ${hasText(state.title) ? `<p class="cv-title">${esc(state.title)}</p>` : ''}`;
@@ -88,6 +88,7 @@ function renderResume(state) {
     const mainKeys = preset.order.filter(k => !sideKeys.includes(k));
     const mainHtml = mainKeys.map(k => BUILDERS[k](state)).filter(Boolean).join('');
     return `<article class="${cls}">
+      ${wash}
       <aside class="cv-side">${nameBlock}${contact}${sideHtml}</aside>
       <div class="cv-main">${mainHtml}</div>
     </article>`;
@@ -97,7 +98,31 @@ function renderResume(state) {
     ? `<div class="cv-contact">${contactItems.join('<i>·</i>')}</div>` : '';
   const body = preset.order.map(k => BUILDERS[k](state)).filter(Boolean).join('');
   return `<article class="${cls}">
+    ${wash}
     <header class="cv-head">${nameBlock}${contact}</header>
     <div class="cv-flow">${body}</div>
   </article>`;
+}
+
+/* 封面页：单独一页，只在 state.cover 为 true 时出现 */
+function coverHTML(state, preset) {
+  const items = [state.phone, state.email, state.city, state.link].filter(hasText).map(esc);
+  return `<article class="paper cv-cover ${preset.palette}">
+    <img class="cover-wash" src="assets/wash.svg" alt="">
+    <img class="cover-floral" src="assets/floral-corner.svg" alt="">
+    <div class="cover-inner">
+      <p class="cover-kicker">PERSONAL RESUME</p>
+      <h1 class="cover-name">${esc(state.name) || '你的姓名'}</h1>
+      ${hasText(state.title) ? `<p class="cover-title">${esc(state.title)}</p>` : ''}
+      <span class="cover-rule"></span>
+      ${items.length ? `<p class="cover-contact">${items.join(' · ')}</p>` : ''}
+    </div>
+    <p class="cover-foot">${esc(state.link || (state.name || ''))}</p>
+  </article>`;
+}
+
+/* 总入口：封面（可选）+ 正文 */
+function renderResume(state) {
+  const preset = getPreset(state.preset);
+  return (state.cover ? coverHTML(state, preset) : '') + contentHTML(state, preset);
 }

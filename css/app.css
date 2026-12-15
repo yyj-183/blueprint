@@ -55,6 +55,11 @@ label.f input:focus,label.f textarea:focus{
   border-color:#a8c9e8;background:#fff;box-shadow:0 0 0 3px rgba(143,192,234,.22);
 }
 label.f textarea{resize:vertical;min-height:62px}
+label.f select{
+  display:block;width:100%;margin-top:5px;padding:8px 10px;
+  border:1px solid var(--line);border-radius:8px;background:#fbfdff;
+  font:13px/1.6 inherit;color:var(--ink);outline:none;
+}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .card{
   border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px;background:#fcfdff;
@@ -88,6 +93,7 @@ label.f textarea{resize:vertical;min-height:62px}
 
 .paper-wrap{flex:1;overflow:auto;padding:22px 22px 40px;display:flex;justify-content:center;align-items:flex-start}
 .paper-wrap .paper{box-shadow:0 14px 40px rgba(35,70,105,.16);border-radius:2px}
+#paper{display:flex;flex-direction:column;align-items:center;gap:26px}
 
 /* ---------- 模板库弹层 ---------- */
 .modal{
@@ -169,4 +175,9 @@ label.f textarea{resize:vertical;min-height:62px}
   .app-bar,.editor,.stage-bar,.toast,.modal,.ed-intro{display:none!important}
   .app-body,.stage,.paper-wrap{display:block;height:auto;overflow:visible;padding:0;background:#fff}
   .paper-wrap .paper{width:210mm;min-height:0;box-shadow:none;border-radius:0;margin:0;overflow:visible;zoom:1}
+  #paper{display:block}
+  .paper{break-after:page;page-break-after:always}
+  .paper:last-child{break-after:auto;page-break-after:auto}
+  /* 封面页要占满整页，正文从下一页开始 */
+  .paper.cv-cover{min-height:297mm}
 }

@@ -8,6 +8,8 @@ const STORE_KEY = 'blueprint-resume-v1';
 /* 示例数据：第一次打开时看到的内容（也是模板预览用的假数据） */
 const SAMPLE = {
   preset: 'blueprint',
+  cover: true,
+  decor: 'none',
   name: '林知夏',
   title: '求职意向：产品运营 / 用户研究',
   phone: '138-0000-0000',
@@ -99,6 +101,8 @@ function normalize(input) {
   Object.keys(LIST_DEFS).forEach(k => { if (!Array.isArray(s[k])) s[k] = []; });
   ['skills', 'honors', 'summary', 'name', 'title', 'phone', 'email', 'city', 'link']
     .forEach(k => { if (typeof s[k] !== 'string') s[k] = ''; });
+  if (typeof s.cover !== 'boolean') s.cover = false;
+  if (!['none', 'wash'].includes(s.decor)) s.decor = 'none';
   return s;
 }
 

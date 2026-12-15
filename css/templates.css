@@ -139,4 +139,36 @@
 .pd-sky .cv-side .chips span{background:#fff;border-color:var(--side-line);color:var(--side-ink)}
 .t-sidebar .cv-main .sec-title{color:var(--accent)}
 
-/* 窄屏（手机上编辑时）把纸张整体缩小，靠 JS 控制 zoom */
+/* ============================================================
+   封面页 + 花饰（多页简历用）
+   ============================================================ */
+.cv-cover{
+  display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;
+  background:var(--band,#f5f9ff);padding:0;
+}
+.cv-cover:after{
+  content:"";position:absolute;inset:0;z-index:0;
+  background:radial-gradient(ellipse at 50% 45%,#fff 0%,rgba(255,255,255,.6) 42%,transparent 78%);
+}
+.cover-inner{position:relative;z-index:2;text-align:center;padding:0 18mm}
+.cover-kicker{margin:0;font-size:11px;letter-spacing:.42em;color:var(--accent);opacity:.85}
+.cover-name{
+  margin:22px 0 0;font-family:var(--font-serif);font-size:50px;font-weight:500;
+  letter-spacing:.26em;text-indent:.26em;color:var(--ink);
+}
+.cover-title{margin:14px 0 0;font-size:13.5px;color:var(--muted);letter-spacing:.06em}
+.cover-rule{display:block;width:44px;height:1px;background:var(--accent);opacity:.5;margin:24px auto}
+.cover-contact{margin:0;font-size:11.5px;color:var(--muted)}
+.cover-foot{
+  position:absolute;bottom:13mm;left:0;right:0;margin:0;text-align:center;z-index:2;
+  font-size:9.5px;letter-spacing:.28em;color:var(--accent);opacity:.55;
+}
+.cover-wash{position:absolute;left:-8%;top:-10%;width:70%;z-index:0;opacity:.95;pointer-events:none}
+.cover-floral{position:absolute;right:-5%;bottom:-6%;width:56%;z-index:1;opacity:.95;pointer-events:none}
+
+/* 正文页的水彩底纹（可选） */
+.paper.has-wash .wash-bg{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;
+  opacity:.6;pointer-events:none;
+}
+.paper.has-wash>*:not(.wash-bg){position:relative;z-index:1}

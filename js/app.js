@@ -83,7 +83,9 @@ function paintLists() {
 function paintForm() {
   document.querySelectorAll('[data-path]').forEach(el => {
     if (el.closest('.card')) return;          // 列表项由 paintLists 负责
-    if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') el.value = state[el.dataset.path] ?? '';
+    const v = state[el.dataset.path];
+    if (el.type === 'checkbox') el.checked = !!v;
+    else if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT') el.value = v ?? '';
   });
 }
 
@@ -99,16 +101,18 @@ function paintAll() {
 /* ---------- 输入：改数据 → 重画预览 ---------- */
 const editor = $('#editor');
 
-editor.addEventListener('input', e => {
+function onEdit(e) {
   const el = e.target.closest('[data-path]');
   if (!el) return;
   const parts = el.dataset.path.split('.');
   let obj = state;
   for (let i = 0; i < parts.length - 1; i++) obj = obj[parts[i]];
-  obj[parts[parts.length - 1]] = el.value;
+  obj[parts[parts.length - 1]] = el.type === 'checkbox' ? el.checked : el.value;
   paintPreview();     // 只重画纸张，不重画表单（否则光标会丢）
   save();
-});
+}
+editor.addEventListener('input', onEdit);
+editor.addEventListener('change', onEdit);
 
 editor.addEventListener('click', e => {
   const addBtn = e.target.closest('[data-add]');

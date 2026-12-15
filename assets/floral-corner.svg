@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 340" fill="none">
+  <defs>
+    <radialGradient id="p1" cx="50%" cy="42%" r="60%">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".55" stop-color="#dceafb"/>
+      <stop offset="1" stop-color="#a9c9ea"/>
+    </radialGradient>
+    <radialGradient id="p2" cx="50%" cy="42%" r="60%">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".55" stop-color="#fbe4e6"/>
+      <stop offset="1" stop-color="#e9b9be"/>
+    </radialGradient>
+    <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d9ead3"/>
+      <stop offset="1" stop-color="#b6d2ae"/>
+    </linearGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="1.2"/>
+    </filter>
+  </defs>
+
+  <!-- 枝干 -->
+  <path d="M46 322C92 262 130 220 196 132" stroke="#a8c5a1" stroke-width="2.4" stroke-linecap="round" opacity=".85"/>
+  <path d="M96 268C140 258 176 232 206 196" stroke="#b3cda9" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+  <path d="M150 218C170 168 196 152 246 140" stroke="#a8c5a1" stroke-width="1.8" stroke-linecap="round" opacity=".8"/>
+
+  <!-- 叶子 -->
+  <g fill="url(#leaf)" opacity=".92">
+    <path d="M0 0C10-14 28-16 36-4C26 7 9 9 0 0Z" transform="translate(70 286) rotate(-38)"/>
+    <path d="M0 0C10-14 28-16 36-4C26 7 9 9 0 0Z" transform="translate(112 246) rotate(-58)"/>
+    <path d="M0 0C10-14 28-16 36-4C26 7 9 9 0 0Z" transform="translate(118 262) rotate(24)"/>
+    <path d="M0 0C10-14 28-16 36-4C26 7 9 9 0 0Z" transform="translate(150 212) rotate(10) scale(.9)"/>
+    <path d="M0 0C10-14 28-16 36-4C26 7 9 9 0 0Z" transform="translate(166 156) rotate(-72) scale(.85)"/>
+    <path d="M0 0C10-14 28-16 36-4C26 7 9 9 0 0Z" transform="translate(206 178) rotate(-20) scale(.8)"/>
+    <path d="M0 0C10-14 28-16 36-4C26 7 9 9 0 0Z" transform="translate(214 236) rotate(38) scale(.75)"/>
+    <path d="M0 0C10-14 28-16 36-4C26 7 9 9 0 0Z" transform="translate(230 150) rotate(-40) scale(.7)"/>
+  </g>
+
+  <!-- 大花（蓝） -->
+  <g transform="translate(232 96) rotate(12)" filter="url(#soft)">
+    <g fill="url(#p1)">
+      <ellipse cx="0" cy="-19" rx="11.5" ry="19"/>
+      <ellipse cx="0" cy="-19" rx="11.5" ry="19" transform="rotate(72)"/>
+      <ellipse cx="0" cy="-19" rx="11.5" ry="19" transform="rotate(144)"/>
+      <ellipse cx="0" cy="-19" rx="11.5" ry="19" transform="rotate(216)"/>
+      <ellipse cx="0" cy="-19" rx="11.5" ry="19" transform="rotate(288)"/>
+    </g>
+    <circle r="6.5" fill="#f7e6b0"/>
+    <circle r="2.6" fill="#e9c97e"/>
+  </g>
+
+  <!-- 小花（粉） -->
+  <g transform="translate(168 142) scale(.72) rotate(-18)" filter="url(#soft)">
+    <g fill="url(#p2)">
+      <ellipse cx="0" cy="-18" rx="10" ry="18"/>
+      <ellipse cx="0" cy="-18" rx="10" ry="18" transform="rotate(72)"/>
+      <ellipse cx="0" cy="-18" rx="10" ry="18" transform="rotate(144)"/>
+      <ellipse cx="0" cy="-18" rx="10" ry="18" transform="rotate(216)"/>
+      <ellipse cx="0" cy="-18" rx="10" ry="18" transform="rotate(288)"/>
+    </g>
+    <circle r="6" fill="#f8ead0"/>
+  </g>
+
+  <!-- 花苞 -->
+  <g filter="url(#soft)">
+    <circle cx="252" cy="176" r="7" fill="url(#p1)" opacity=".9"/>
+    <circle cx="266" cy="162" r="5.5" fill="url(#p2)" opacity=".9"/>
+    <circle cx="120" cy="150" r="6" fill="url(#p1)" opacity=".85"/>
+  </g>
+</svg>

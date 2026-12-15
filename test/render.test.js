@@ -55,7 +55,17 @@ const evilOut = api.renderResume(evil);
 if (evilOut.includes('<img src=x') || evilOut.includes('<script>alert')) fail('用户输入没有被转义');
 else console.log('转义：通过');
 
-// 5. 六个预设的布局/配色组合不重复
+// 5. 封面与花饰
+const withCover = api.renderResume(api.normalize(Object.assign({}, api.SAMPLE, { preset: 'breeze', cover: true })));
+if (!withCover.includes('cv-cover')) fail('cover:true 时没有渲染封面');
+if ((withCover.match(/<article/g) || []).length !== 2) fail('封面+正文应当是两页');
+const noCover = api.renderResume(api.normalize(Object.assign({}, api.SAMPLE, { preset: 'breeze', cover: false })));
+if (noCover.includes('cv-cover')) fail('cover:false 时不应出现封面');
+const wash = api.renderResume(api.normalize(Object.assign({}, api.SAMPLE, { preset: 'morandi', cover: false, decor: 'wash' })));
+if (!wash.includes('wash-bg')) fail('decor:wash 时没有水彩底纹');
+console.log('封面 / 花饰：通过');
+
+// 6. 六个预设的布局/配色组合不重复
 const combos = api.PRESETS.map(p => p.layout + '|' + p.palette);
 if (new Set(combos).size !== combos.length) fail('存在完全重复的布局+配色组合');
 
