@@ -1,0 +1,7 @@
+/* 个人主页生成器的少量额外样式（其余复用 app.css） */
+.preview-frame{
+  width:100%;border:0;display:block;background:#fff;
+  box-shadow:0 14px 40px rgba(35,70,105,.12);
+  transition:height .2s;
+}
+.paper-wrap{background:#eef3f9}

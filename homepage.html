@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>生成个人主页 · 蓝图 Blueprint</title>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/homepage.css">
+</head>
+<body class="app">
+
+<header class="app-bar">
+  <a class="back" href="index.html">← 首页</a>
+  <a class="brand" href="index.html">
+    <span class="brand-mark">✿</span> 蓝图 <span style="font-weight:400;color:var(--faint);font-size:12px">Blueprint</span>
+  </a>
+  <span class="save-state" id="saveState">已保存</span>
+  <div class="spacer"></div>
+  <button class="btn ghost sm" id="btnImport">从简历导入</button>
+  <button class="btn ghost sm" id="btnReset">恢复示例</button>
+  <button class="btn sm" id="btnDownload">下载 HTML</button>
+</header>
+
+<div class="app-body">
+
+  <aside class="editor" id="editor">
+    <div class="ed-intro">
+      <b>填一次，得到一个能直接上线的主页</b>
+      <p>内容只存在这台电脑的浏览器里。填完点右上角「下载 HTML」，把它传到一个 GitHub 仓库、开启 Pages，就有一个自己的网址。</p>
+    </div>
+
+    <details class="ed-sec" open>
+      <summary>主页内容</summary>
+      <div class="ed-body">
+        <label class="f">名字<input data-path="name" placeholder="林知夏"></label>
+        <label class="f">一句话身份<input data-path="role" placeholder="信息管理与信息系统 · 大三"></label>
+        <label class="f">签名 / 一句话<textarea data-path="tagline" rows="2" placeholder="把模糊的问题，拆成可执行的步骤。"></textarea></label>
+        <label class="f">简介<textarea data-path="summary" rows="3" placeholder="两三句话介绍你自己。"></textarea></label>
+        <label class="f">邮箱<input data-path="email" placeholder="you@example.com"></label>
+        <label class="f">页脚一句话<input data-path="footer" placeholder="Grow gently, bloom freely."></label>
+      </div>
+    </details>
+
+    <details class="ed-sec" open>
+      <summary>链接</summary>
+      <div class="ed-body">
+        <div id="list-links"></div>
+        <button class="ed-add" data-add="links">+ 添加一个链接</button>
+      </div>
+    </details>
+
+    <details class="ed-sec" open>
+      <summary>项目 / 正在做的事</summary>
+      <div class="ed-body">
+        <div id="list-projects"></div>
+        <button class="ed-add" data-add="projects">+ 添加一个项目</button>
+      </div>
+    </details>
+  </aside>
+
+  <section class="stage">
+    <div class="stage-bar">
+      <span class="lbl">主题</span>
+      <div id="themeChips" style="display:flex;gap:7px"></div>
+      <div class="spacer"></div>
+      <button class="btn ghost sm" id="btnDownload2">下载 HTML</button>
+    </div>
+    <div class="paper-wrap" style="padding:0;display:block">
+      <iframe class="preview-frame" id="preview" title="个人主页预览"></iframe>
+    </div>
+  </section>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="js/data.js"></script>
+<script src="js/homepage-data.js"></script>
+<script src="js/homepage-app.js"></script>
+</body>
+</html>
