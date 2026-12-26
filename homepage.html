@@ -22,16 +22,21 @@
   <button class="btn sm" id="btnDownload">下载 HTML</button>
 </header>
 
+<div class="m-tabs">
+  <button class="m-tab on" data-view="edit">编辑内容</button>
+  <button class="m-tab" data-view="preview">预览主页</button>
+</div>
+
 <div class="app-body">
 
   <aside class="editor" id="editor">
     <div class="ed-intro">
-      <b>填一次，得到一个能直接上线的主页</b>
-      <p>内容只存在这台电脑的浏览器里。填完点右上角「下载 HTML」，把它传到一个 GitHub 仓库、开启 Pages，就有一个自己的网址。</p>
+      <b>这里会生成一个「新的单页个人主页」</b>
+      <p>它不会改动你现有的 personal-homepage-v3，而是另外生成一个独立的 HTML 文件。按 ① 文字 → ② 链接按钮 → ③ 项目卡片 的顺序填；右边实时预览，顶部切换主题。填完点「下载 HTML」。</p>
     </div>
 
     <details class="ed-sec" open>
-      <summary>主页内容</summary>
+      <summary>① 主页上的文字</summary>
       <div class="ed-body">
         <label class="f">名字<input data-path="name" placeholder="林知夏"></label>
         <label class="f">一句话身份<input data-path="role" placeholder="信息管理与信息系统 · 大三"></label>
@@ -43,16 +48,18 @@
     </details>
 
     <details class="ed-sec" open>
-      <summary>链接</summary>
+      <summary>② 链接按钮（可选）</summary>
       <div class="ed-body">
+        <p class="ed-hint">每个链接会变成主页上的一个按钮。示例链接只是占位——改成你的 GitHub / 邮箱 / 作品集，不需要的直接点「删除」。</p>
         <div id="list-links"></div>
         <button class="ed-add" data-add="links">+ 添加一个链接</button>
       </div>
     </details>
 
     <details class="ed-sec" open>
-      <summary>项目 / 正在做的事</summary>
+      <summary>③ 项目卡片（可选）</summary>
       <div class="ed-body">
+        <p class="ed-hint">每个项目会变成一张卡片：一个名称 + 一句话说明就够了。</p>
         <div id="list-projects"></div>
         <button class="ed-add" data-add="projects">+ 添加一个项目</button>
       </div>

@@ -15,11 +15,10 @@ const HOMEPAGE_SAMPLE = {
   footer: 'Grow gently, bloom freely.',
   links: [
     { label: 'GitHub', url: 'https://github.com/yyj-183' },
-    { label: '写邮件', url: 'mailto:zhixia@example.com' },
-    { label: '个人主页', url: 'https://yyj-183.github.io/personal-homepage-v3/' }
+    { label: '写邮件', url: 'mailto:zhixia@example.com' }
   ],
   projects: [
-    { name: '个人主页 V3', desc: '把经历、项目、学习笔记整理成一个可以长期更新的数字档案。' },
+    { name: '我的数字档案', desc: '把经历、项目、学习笔记整理成一个可以长期更新的数字档案。' },
     { name: '校园二手交易平台', desc: '和 3 位同学合作的课程项目，负责需求调研与前端页面。' },
     { name: '简历生成器「蓝图」', desc: '一份数据，九套模板，浏览器里直接导出 A4 PDF。' }
   ]
@@ -45,6 +44,8 @@ function normalizeHomepage(input) {
   if (!Array.isArray(d.projects)) d.projects = [];
   d.links = d.links.map(l => ({ label: String(l.label || ''), url: String(l.url || '') }));
   d.projects = d.projects.map(p => ({ name: String(p.name || ''), desc: String(p.desc || '') }));
+  /* 旧示例里有一条「个人主页」链接指向 personal-homepage-v3，容易被误会成生成的就是那个页面，顺手清掉 */
+  d.links = d.links.filter(l => !(l.label === '个人主页' && /personal-homepage-v3/.test(l.url)));
   return d;
 }
 
@@ -78,7 +79,12 @@ function renderHomepage(input) {
   const name = d.name || '你的名字';
   const initial = esc((name.trim()[0] || '你').toUpperCase());
 
-  const links = d.links.filter(l => l.label || l.url).map(l =>
+  const linkItems = d.links.filter(l => l.label || l.url);
+  /* 填了邮箱但没加 mailto 链接时，自动补一个「写邮件」按钮 */
+  if (d.email && !linkItems.some(l => /^mailto:/i.test(l.url))) {
+    linkItems.push({ label: '写邮件', url: 'mailto:' + d.email });
+  }
+  const links = linkItems.map(l =>
     `<li><a href="${esc(safeUrl(l.url))}" target="_blank" rel="noopener">${esc(l.label || l.url)}</a></li>`
   ).join('');
 

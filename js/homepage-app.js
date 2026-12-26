@@ -60,12 +60,13 @@ function paintPreview() {
   save();
 }
 
-preview.addEventListener('load', () => {
+function fitFrame() {
   try {
     const h = preview.contentDocument.documentElement.scrollHeight;
     preview.style.height = Math.max(h, 460) + 'px';
   } catch (e) { /* 忽略 */ }
-});
+}
+preview.addEventListener('load', fitFrame);
 
 function paintChips() {
   $('#themeChips').innerHTML = HOMEPAGE_THEMES.map(t => `
@@ -199,3 +200,21 @@ $('#btnImport').addEventListener('click', () => {
 
 /* ---------- 启动 ---------- */
 paintAll();
+
+/* ---------- 手机端：编辑 / 预览 切换 ---------- */
+function setView(view) {
+  document.body.classList.toggle('view-edit', view === 'edit');
+  document.body.classList.toggle('view-preview', view === 'preview');
+  document.querySelectorAll('.m-tab').forEach(b => b.classList.toggle('on', b.dataset.view === view));
+  window.scrollTo(0, 0);
+  if (view === 'preview') {
+    requestAnimationFrame(fitFrame);
+    setTimeout(fitFrame, 150);
+  }
+}
+document.querySelectorAll('.m-tab').forEach(b => {
+  b.addEventListener('click', () => setView(b.dataset.view));
+});
+setView('edit');
+/* 用链接直接打开预览：homepage.html?view=preview */
+if (new URLSearchParams(location.search).get('view') === 'preview') setTimeout(() => setView('preview'), 60);

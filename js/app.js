@@ -50,6 +50,7 @@ function save() {
 /* ---------- 渲染 ---------- */
 function paintPreview() {
   $('#paper').innerHTML = renderResume(state);
+  if (typeof fitPaper === 'function') fitPaper();
 }
 
 function paintChips() {
@@ -359,9 +360,41 @@ $('#btnApplySample').addEventListener('click', () => {
   toast('已套用示例，记得把【】里的内容改成自己的');
 });
 
+/* ---------- 手机端：编辑 / 预览 切换 + 自动缩放纸张 ---------- */
+const isMobile = () => window.matchMedia('(max-width: 900px)').matches;
+
+function fitPaper() {
+  const wrap = document.querySelector('.paper-wrap');
+  const paper = $('#paper');
+  if (!wrap || !paper) return;
+  if (wrap.clientWidth === 0) return;            // 预览还没显示出来，先不管
+  const scale = Math.min(1, (wrap.clientWidth - 24) / 794);
+  paper.style.zoom = scale < 1 ? scale : '';
+}
+
+function setView(view) {
+  document.body.classList.toggle('view-edit', view === 'edit');
+  document.body.classList.toggle('view-preview', view === 'preview');
+  document.querySelectorAll('.m-tab').forEach(b => b.classList.toggle('on', b.dataset.view === view));
+  window.scrollTo(0, 0);
+  if (view === 'preview') {
+    requestAnimationFrame(fitPaper);
+    setTimeout(fitPaper, 120);
+  }
+}
+
+document.querySelectorAll('.m-tab').forEach(b => {
+  b.addEventListener('click', () => setView(b.dataset.view));
+});
+window.addEventListener('resize', () => { if (isMobile()) fitPaper(); });
+
 /* ---------- 启动 ---------- */
 paintLetterSamples();
 paintAll();
+setView('edit');
+fitPaper();
+/* 用链接直接打开预览（手机上也方便）：app.html?view=preview */
+if (new URLSearchParams(location.search).get('view') === 'preview') setTimeout(() => setView('preview'), 60);
 /* 用链接直接打开模板库：app.html?gallery=1 */
 if (new URLSearchParams(location.search).get('gallery')) openGallery();
 /* 用链接直接打开「我的简历」：app.html?library=1 */
